@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ProofGraph: a coverage check that shows its work</title>
-<meta name="description" content="A coverage check that shows its work: whether a claim about a policy is right, which document decided it, which clause and which page, or a named reason it cannot be settled.">
+<title>ProofGraph: which document governs, shown on the page</title>
+<meta name="description" content="Checks a claim against documents that amend each other: which document governs, the line and page that decided it, and whether the claim is right, or a named reason it cannot be settled.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="/web/tokens.css?v=3">
@@ -23,8 +23,8 @@
     <div class="hero">
       <div class="hero-in">
         <div class="hero-copy">
-          <h1>A coverage check that shows its work.</h1>
-          <p class="lede">Give it a claim (&ldquo;the jewelry theft limit is $1,000&rdquo;) and the policy documents. It says whether the claim is right, and shows the document, clause and page that decided it. If the documents can&rsquo;t settle it, it says why instead of guessing.</p>
+          <h1>Which document governs, shown on the page.</h1>
+          <p class="lede">Give it a claim (&ldquo;the jewelry theft limit is $1,000&rdquo;) and the documents behind it: a policy and its endorsements, a statute and its amendments. It shows the document that governs, with the line and page, and says whether the claim is right. If the documents can&rsquo;t settle it, it says why instead of guessing.</p>
           <div class="doors">
             <a class="door door-main" href="#check" data-door="worked">Run a worked packet</a>
             <a class="door" href="#check" data-door="upload">Upload your documents</a>
@@ -62,13 +62,13 @@
           </div>
         </figure>
       </div>
-      <p class="wont"><strong>What it will not do:</strong> judge wording, answer questions about a date, read scans, or run claims in bulk.</p>
+      <p class="wont"><strong>What it will not do:</strong> decide what wording means (it quotes the governing clause for you to judge), answer questions about a date, read scans, or run claims in bulk.</p>
     </div>
 
     <section class="band why-band" id="why">
       <h2 class="sr">Why it is different</h2>
       <div class="versus" data-rise>
-        <p class="vs-them">Most document AI sells a better reader. You still re-read the documents to trust its answer.</p>
+        <p class="vs-them">AI made answers from documents cheap and checking them expensive. Most document AI sells a better reader, and you still re-read the documents to trust its answer.</p>
         <p class="vs-us">ProofGraph gives an answer you can check in seconds, or a refusal with its reason.</p>
       </div>
       <div class="for-two">
@@ -87,7 +87,7 @@
           <li data-rise><svg class="mark m-clash" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M15 5L9 19"/></svg><span><strong>This can&rsquo;t be settled from these documents,</strong> with one named reason:
             <ul class="reasons"><li>documents disagree, and no rule picks one;</li><li>amounts can&rsquo;t be compared (say, per loss vs in total);</li><li>a needed document is missing (an endorsement without its form);</li><li>no document addresses the question.</li></ul></span></li>
         </ul>
-        <p class="three-note" data-rise>Wording claims aren&rsquo;t judged: the controlling clause is quoted with its page, marked &ldquo;quoted, not checked&rdquo;.</p>
+        <p class="three-note" data-rise>Wording claims get the controlling clause quoted with its page, marked &ldquo;quoted, not checked&rdquo;: judging meaning would put a model in the decision, so you judge it.</p>
         <div class="refuse-list" data-rise><h3>It also refuses before running:</h3><ul class="ruled">
           <li>A scan with no readable text.</li>
           <li>A document neither the system nor the person checking can identify.</li>
@@ -141,7 +141,7 @@
       <form id="upload" class="start steps3" role="tabpanel" aria-labelledby="tab-upload" autocomplete="off" hidden>
         <fieldset class="step3">
           <legend><span class="n">1</span>Upload</legend>
-          <p class="c-note">PDFs: policy form, endorsements, declarations. Scans without text are refused. Files stay on this server. Each check makes a few model calls (a few cents).</p>
+          <p class="c-note">PDFs: the documents a claim should trace back to. Say an AI drafted a contract and you don&rsquo;t trust where its figures came from: upload the agreement, its amendments and the term sheet, then check each figure. Or a policy and its endorsements, a statute and its amendments. Scans without text are refused. Files stay on this server. Each check makes a few model calls (a few cents).</p>
           <label class="drop"><input type="file" id="files" accept="application/pdf" multiple><span id="files-label">Choose PDF files</span></label>
           <button class="btn inv" type="button" id="up-go">Read the documents</button>
         </fieldset>
@@ -181,7 +181,7 @@
       <details data-rise><summary>Is this another chatbot?</summary><p>No. It checks one claim. The model only quotes; code compares and applies the rules.</p></details>
       <details data-rise><summary>What if an answer is wrong?</summary><p>Every value is boxed on its page. A quote not found exactly on its page is rejected.</p></details>
       <details data-rise><summary>Which documents work?</summary><p>Five sets so far: a 1996 D&amp;O program (SEC filing), ISO homeowners forms, a Chubb cyber policy, US tax statutes and IRS limit notices. On the tax statutes, run as a holdout with answers written first, it got 5 of 12 right, none wrong, and refused 7 with a reason (<a href="https://github.com/jhanvi0905/proofgraph/blob/x/proofgraph-v2-arbiter/results/family_tax.md">results</a>). On the Chubb policy it first matched 2 of 5, then 5 of 5 after fixes that followed its output, so that one is not a clean holdout (<a href="https://github.com/jhanvi0905/proofgraph/blob/x/proofgraph-v2-arbiter/results/family_c.md">results</a>).</p></details>
-      <details data-rise><summary>Is this a coverage opinion?</summary><p>No. It compares stated amounts and names the controlling document by a stated rule. Not a coverage determination, not legal advice.</p></details>
+      <details data-rise><summary>Is this an opinion or legal advice?</summary><p>No. It compares stated amounts and names the controlling document by a stated rule. Not a coverage determination, a tax position or legal advice.</p></details>
       </div>
     </section>
 
